@@ -1,4 +1,4 @@
-package com.example.yelobooks.ui.theme
+package com.example.yelobooks.ui.utils.theme
 
 import androidx.compose.ui.graphics.Color
 

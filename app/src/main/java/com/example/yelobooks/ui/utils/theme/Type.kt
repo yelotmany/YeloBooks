@@ -1,4 +1,4 @@
-package com.example.yelobooks.ui.theme
+package com.example.yelobooks.ui.utils.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
