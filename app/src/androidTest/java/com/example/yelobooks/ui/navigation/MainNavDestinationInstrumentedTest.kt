@@ -1,15 +1,17 @@
 package com.example.yelobooks.ui.navigation
 
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.testing.TestNavHostController
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.yelobooks.HiltTestActivity
 import com.example.yelobooks.ui.navigation.utils.MainNavigationTestTags
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -20,11 +22,15 @@ import org.junit.runner.RunWith
  * Created by Youssef El Otmany on 08/06/2026.
  */
 
+@HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class MainNavDestinationInstrumentedTest {
 
-    @get:Rule
-    val composeRule = createAndroidComposeRule<ComponentActivity>()
+    @get:Rule(order = 0)
+    val hiltRule = HiltAndroidRule(this)
+
+    @get:Rule(order = 1)
+    val composeRule = createAndroidComposeRule<HiltTestActivity>()
 
     private lateinit var navigationController: TestNavHostController
 

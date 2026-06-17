@@ -3,35 +3,46 @@ package com.example.yelobooks.ui.navigation
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.testing.TestNavHostController
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.yelobooks.HiltTestActivity
 import com.example.yelobooks.ui.browse.utils.BrowseScreenTestTags
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 import com.example.yelobooks.ui.library.utils.LibraryScreenTestTags
 import com.example.yelobooks.ui.navigation.utils.MainNavigationTestTags
 import com.example.yelobooks.ui.profile.utils.ProfileScreenTestTags
 import com.example.yelobooks.ui.search.utils.SearchScreenTestTags
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltTestApplication
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
+@HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
+@Config(application = HiltTestApplication::class)
 class NavigationGraphTest {
 
-    @get:Rule
-    val composeRule = createComposeRule()
+    @get:Rule(order = 0)
+    val hiltRule = HiltAndroidRule(this)
+
+    @get:Rule(order = 1)
+    val composeRule = createAndroidComposeRule<HiltTestActivity>()
 
     private lateinit var navController: TestNavHostController
 
     @Before
     fun createNavController() {
+        hiltRule.inject()
         composeRule.setContent {
             navController = TestNavHostController(LocalContext.current).apply {
                 navigatorProvider.addNavigator(ComposeNavigator())
@@ -47,7 +58,7 @@ class NavigationGraphTest {
         val current = navController.currentBackStackEntry?.destination
         assertTrue(current?.hasRoute(HomeRoute::class) == true)
 
-        composeRule.onNodeWithTag(HomeScreenTestTags.screen).assertIsDisplayed()
+        composeRule.onNodeWithTag(HomeScreenTestTags.SCREEN).assertIsDisplayed()
     }
 
     @Test
@@ -120,7 +131,7 @@ class NavigationGraphTest {
         current = navController.currentBackStackEntry?.destination
         assertFalse(current?.hasRoute(SearchRoute::class) == true)
         assertTrue(current?.hasRoute(HomeRoute::class) == true)
-        composeRule.onNodeWithTag(HomeScreenTestTags.screen).assertIsDisplayed()
+        composeRule.onNodeWithTag(HomeScreenTestTags.SCREEN).assertIsDisplayed()
     }
 
     @Test

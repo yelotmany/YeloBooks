@@ -85,7 +85,7 @@ fun AppNavHost(
     ){
 
         composable<HomeRoute>{
-            HomeScreen()
+            HomeScreen(onCardClick = {})
         }
 
         composable<SearchRoute>{

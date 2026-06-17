@@ -5,4 +5,9 @@
     <string name="browse">Browse</string>
     <string name="library">Library</string>
     <string name="profile">Profile</string>
+    <!--Home Screen-->
+    <string name="home_scree_search_place_holder_text">Search your next read…</string>
+    <string name="ct_back">Back</string>
+    <string name="ct_search">Search</string>
+    <string name="home_screen_empty_list">There is no books to show up!</string>
 </resources>
