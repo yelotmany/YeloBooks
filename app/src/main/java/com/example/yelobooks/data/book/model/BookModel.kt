@@ -1,8 +1,8 @@
-package com.example.yelobooks.domain.book
+package com.example.yelobooks.data.book.model
 
-import com.example.yelobooks.data.book.model.AccessStatus
+import com.example.yelobooks.data.book.database.model.AccessStatus
 
-data class BookModel(
+data class BookEntity(
     val id: String,
     val title: String,
     val author: String,

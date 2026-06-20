@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -7,6 +9,8 @@ plugins {
 }
 
 android {
+    val configFile = Properties()
+    file("local.properties").inputStream().use { configFile.load(it) }
     namespace = "com.example.yelobooks"
     compileSdk {
         version = release(36) {
@@ -31,6 +35,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            buildConfigField("String", "BOOKS_API_KEY", "\"${configFile.getProperty("BOOKS_API_KEY")}\"")
+        }
+        debug {
+            buildConfigField("String", "BOOKS_API_KEY", "\"${configFile.getProperty("BOOKS_API_KEY")}\"")
         }
     }
     compileOptions {
@@ -39,6 +47,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     testOptions {
         unitTests { isIncludeAndroidResources = true }
@@ -62,6 +71,15 @@ dependencies {
     //Serialization
     implementation(libs.kotlinx.serialization.json)
 
+    //Retrofit
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.kotlinx.serialization)
+
+    //Room
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+
     //Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
@@ -81,6 +99,9 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.robolectric)
     testImplementation(kotlin("test"))
+
+    testImplementation("app.cash.turbine:turbine:1.1.0")
+    testImplementation("androidx.room:room-testing:2.6.1")
 
     // For Robolectric tests.
     testImplementation(libs.hilt.android.testing)

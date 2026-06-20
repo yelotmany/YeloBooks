@@ -9,8 +9,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.yelobooks.data.book.model.AccessStatus
-import com.example.yelobooks.domain.book.BookModel
+import com.example.yelobooks.data.book.database.model.AccessStatus
+import com.example.yelobooks.domain.home.book.BookModel
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 import com.example.yelobooks.ui.home.widgets.HomeScreenCard
 import org.junit.Rule

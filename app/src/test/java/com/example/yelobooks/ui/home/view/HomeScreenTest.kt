@@ -5,8 +5,8 @@ import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.yelobooks.data.book.model.AccessStatus
-import com.example.yelobooks.domain.book.BookModel
+import com.example.yelobooks.data.book.database.model.AccessStatus
+import com.example.yelobooks.domain.home.book.BookModel
 import com.example.yelobooks.ui.home.uistate.HomeUiState
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 import org.junit.Rule
@@ -82,7 +82,7 @@ class HomeScreenTest{
 
     @Test
     fun homeScreenState_ShowsErrorAndHideOtherViews(){
-        val uiState = HomeUiState.Error("Something went wrong!")
+        val uiState = HomeUiState.Error(Throwable(message = "Something went wrong!"))
 
         composeRule.setContent {
             HomeScreen(uiState = uiState, onCardClick = {})

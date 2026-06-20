@@ -1,12 +1,11 @@
 package com.example.yelobooks.ui.home.widgets
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
@@ -21,7 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.example.yelobooks.domain.book.BookModel
+import com.example.yelobooks.domain.home.book.BookModel
 import com.example.yelobooks.ui.home.preview.HomeScreenPreviewDataProvider
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 
@@ -32,7 +31,8 @@ import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 @Composable
 fun HomeScreenCard(book: BookModel, onClick: (bookId: String) -> Unit) {
 
-    val secureUrl = book.thumbnailUrl.replace("http", "https")
+    Log.d("Hola", book.thumbnailUrl)
+    val secureUrl = book.thumbnailUrl.replace("http://", "https://")
     Card(modifier = Modifier.testTag(HomeScreenTestTags.CARD), onClick = { onClick(book.id) }) {
         Column {
             AsyncImage(

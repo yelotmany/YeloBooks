@@ -10,4 +10,6 @@
     <string name="ct_back">Back</string>
     <string name="ct_search">Search</string>
     <string name="home_screen_empty_list">There is no books to show up!</string>
+    <string name="network_error">We have troubles connecting with the server, make sure your internet is available and try again!</string>
+    <string name="generic_error_message">Ups! Something went wrong!</string>
 </resources>
