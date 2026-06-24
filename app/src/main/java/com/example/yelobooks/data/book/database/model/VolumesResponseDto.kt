@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class VolumesResponseDto(
+    // totalItems is a Google estimate — use it only as an end heuristic, never for placeholders.
     val totalItems: Int = 0,
     val items: List<VolumeDto>? = null,   // absent on totalItems:0 — orEmpty() handles it
 )

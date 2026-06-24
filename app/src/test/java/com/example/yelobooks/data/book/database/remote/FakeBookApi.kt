@@ -1,7 +1,7 @@
 package com.example.yelobooks.data.book.database.remote
 
-import com.example.yelobooks.data.book.database.model.VolumeDto
 import com.example.yelobooks.data.book.database.model.VolumesResponseDto
+import com.example.yelobooks.data.book.database.remote.api.BooksApi
 
 /**
  * Created by Youssef El Otmany on 19/06/2026.
@@ -17,7 +17,4 @@ class FakeBooksApi : BooksApi {
         error?.let { throw it }
         return response
     }
-
-    override suspend fun getVolume(volumeId: String, projection: String): VolumeDto =
-        error?.let { throw it } ?: VolumeDto(id = volumeId)
 }

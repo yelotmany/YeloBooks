@@ -65,6 +65,7 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.runner)
     implementation(libs.androidx.ui)
 
 
@@ -78,7 +79,12 @@ dependencies {
     //Room
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
+    implementation(libs.room.paging)
     ksp(libs.room.compiler)
+
+    //Paging
+    implementation(libs.androidx.paging.runtime)
+    implementation(libs.androidx.paging.compose)
 
     //Hilt
     implementation(libs.hilt.android)
@@ -102,6 +108,7 @@ dependencies {
 
     testImplementation("app.cash.turbine:turbine:1.1.0")
     testImplementation("androidx.room:room-testing:2.6.1")
+    testImplementation(libs.androidx.paging.testing)
 
     // For Robolectric tests.
     testImplementation(libs.hilt.android.testing)

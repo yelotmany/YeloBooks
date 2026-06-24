@@ -1,17 +1,15 @@
 package com.example.yelobooks.ui.home.viewmodel
 
+import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
+import androidx.paging.cachedIn
+import com.example.yelobooks.domain.home.book.BookModel
 import com.example.yelobooks.domain.home.interactor.HomeInteractor
-import com.example.yelobooks.ui.home.uistate.HomeUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 /**
@@ -19,34 +17,12 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class HomeScreenViewModel @Inject constructor(
-    private val homeInteractor: HomeInteractor,
+    homeInteractor: HomeInteractor,
+    coroutineScope: CoroutineScope? = null
 ) : ViewModel() {
 
-    private val refreshState = MutableStateFlow<RefreshState>(RefreshState.Loading)
-    val uiState: StateFlow<HomeUiState> =
-        combine(homeInteractor.homeFeed(), refreshState) { books, refresh ->
-            when {
-                books.isNotEmpty() -> HomeUiState.Success(books)
-                refresh is RefreshState.Loading -> HomeUiState.Loading
-                refresh is RefreshState.Error -> HomeUiState.Error(refresh.error)
-                else -> HomeUiState.Success(emptyList())
-            }
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = HomeUiState.Loading,
-        )
-
-    init {
-        refresh()
-    }
-
-    fun refresh() {
-        viewModelScope.launch {
-
-            homeInteractor.refresh()
-                .onSuccess { refreshState.value = RefreshState.Idle }
-                .onFailure { refreshState.value = RefreshState.Error(it) }
-        }
-    }
+    // cachedIn keeps the paged stream alive across config changes and lets the
+    // UI collect it more than once without re-fetching.
+    val books: Flow<PagingData<BookModel>> =
+        homeInteractor.discoveryFeed().cachedIn(coroutineScope ?: viewModelScope)
 }

@@ -18,4 +18,8 @@ object HomeScreenTestTags {
     const val CARD_IMAGE = "home_screen_card_image"
     const val CARD_TITLE = "home_screen_card_title"
     const val CARD_AUTHOR = "home_screen_card_author"
+
+    // paging footer (append load while scrolling)
+    const val APPEND_PROGRESS_BAR = "home_append_progress_bar"
+    const val APPEND_ERROR = "home_append_error"
 }

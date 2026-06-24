@@ -1,54 +1,103 @@
 package com.example.yelobooks.data.book.database.local.impl
 
-import com.example.yelobooks.data.book.database.dao.FakeBookDao
+import androidx.paging.PagingConfig
+import androidx.paging.PagingSource
+import androidx.paging.testing.TestPager
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.yelobooks.data.book.database.local.YeloDatabase
 import com.example.yelobooks.data.book.database.model.BookDatabaseEntity
-import kotlinx.coroutines.flow.first
+import com.example.yelobooks.data.book.database.model.RemoteKeyDatabaseEntity
 import kotlinx.coroutines.test.runTest
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.junit.runners.JUnit4
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 /**
  * Created by Youssef El Otmany on 20/06/2026.
  *
- * Pure JUnit: the data source only delegates to [com.example.yelobooks.data.book.database.dao.BookDao],
- * so a [FakeBookDao] replaces Room and Robolectric. Real Room behaviour (SQL, ORDER BY) is covered
- * by BookDaoTest.
+ * Robolectric: BookLocalDataSourceImpl drives a Room transaction across BookDao + RemoteKeyDao,
+ * so a real in-memory YeloDatabase replaces Room here instead of faking the individual DAOs.
  */
-@RunWith(JUnit4::class)
+@RunWith(AndroidJUnit4::class)
 class BookLocalDataSourceImplTest {
 
+    private val query = "subject:fiction"
+    private lateinit var db: YeloDatabase
     private lateinit var local: BookLocalDataSourceImpl
 
     @Before
     fun setup() {
-        local = BookLocalDataSourceImpl(FakeBookDao())
+        db = Room.inMemoryDatabaseBuilder(
+            ApplicationProvider.getApplicationContext(),
+            YeloDatabase::class.java,
+        ).allowMainThreadQueries().build()
+        local = BookLocalDataSourceImpl(db)
     }
 
+    @After
+    fun teardown() = db.close()
+
     private fun book(id: String, title: String) = BookDatabaseEntity(
-        id = id, title = title, subtitle = null, authors = "Author",
-        publisher = null, publishedDate = null, description = null, isbn13 = null,
-        pageCount = null, categories = "", averageRating = null, ratingsCount = null,
-        language = null, thumbnailUrl = null, previewLink = null, infoLink = null,
-        buyLink = null, viewability = null, accessViewStatus = null, isForSale = false,
+        id = id,
+        title = title,
+        subtitle = null,
+        authors = "Author",
+        categories = "",
+        isForSale = false,
     )
 
     @Test
-    fun saveDataInLocal_persistsRows_observableViaObserveBooks() = runTest {
-        local.saveDataInLocal(listOf(book("id1", "Dune"), book("id2", "Foundation")))
-
-        val titles = local.observeBooks().first().map { it.title }
-        assertEquals(setOf("Dune", "Foundation"), titles.toSet())   // contents, not Room ordering
+    fun nextStartIndex_returnsNull_whenNoKeyStored() = runTest {
+        assertNull(local.nextStartIndex(query))
     }
 
     @Test
-    fun loadDataFromLocal_populatesBooksIdsSet() = runTest {
-        local.saveDataInLocal(listOf(book("id1", "Dune"), book("id2", "Foundation")))
+    fun saveDataInLocal_upsertsBooksAndRemoteKey_together() = runTest {
+        local.saveDataInLocal(
+            books = listOf(book("id1", "Dune"), book("id2", "Foundation")),
+            remoteKey = RemoteKeyDatabaseEntity(query = query, nextStartIndex = 2),
+            isClearDataRequired = false,
+        )
 
-        local.loadDataFromLocal()
+        assertEquals(setOf("id1", "id2"), db.bookDao().getIds().toSet())
+        assertEquals(2, local.nextStartIndex(query))
+    }
 
-        assertEquals(setOf("id1", "id2"), local.booksIds)
+    @Test
+    fun saveDataInLocal_clearsStaleData_whenClearRequired() = runTest {
+        local.saveDataInLocal(
+            books = listOf(book("id1", "Dune")),
+            remoteKey = RemoteKeyDatabaseEntity(query = query, nextStartIndex = 1),
+            isClearDataRequired = false,
+        )
+
+        // A fresh REFRESH replaces the cached shelf and its bookmark entirely.
+        local.saveDataInLocal(
+            books = listOf(book("id2", "Foundation")),
+            remoteKey = RemoteKeyDatabaseEntity(query = query, nextStartIndex = null),
+            isClearDataRequired = true,
+        )
+
+        assertEquals(listOf("id2"), db.bookDao().getIds())
+        assertNull(local.nextStartIndex(query))
+    }
+
+    @Test
+    fun pagingSource_isBackedByRoom() = runTest {
+        local.saveDataInLocal(
+            books = listOf(book("id1", "Dune")),
+            remoteKey = RemoteKeyDatabaseEntity(query = query, nextStartIndex = null),
+            isClearDataRequired = false,
+        )
+
+        val pager = TestPager(PagingConfig(pageSize = 10), local.pagingSource())
+        val result = pager.refresh() as PagingSource.LoadResult.Page
+
+        assertEquals(listOf("id1"), result.data.map { it.id })
     }
 }

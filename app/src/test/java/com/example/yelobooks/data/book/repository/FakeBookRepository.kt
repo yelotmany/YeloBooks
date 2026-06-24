@@ -1,20 +1,21 @@
 package com.example.yelobooks.data.book.repository
 
+import androidx.paging.PagingData
 import com.example.yelobooks.data.book.model.BookEntity
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 
 /**
  * Created by Youssef El Otmany on 19/06/2026.
+ *
+ * Emits a single, finite PagingData so `asSnapshot`/`cachedIn` settle and complete under runTest.
  */
 class FakeBookRepository : BookRepository {
-    val feed = MutableStateFlow<List<BookEntity>>(emptyList())
-    var refreshResult: Result<Unit> = Result.success(Unit)
+    var feed: PagingData<BookEntity> = PagingData.empty()
     var lastQuery: String? = null
 
-    override fun observeHomeFeed(): Flow<List<BookEntity>> = feed
-    override suspend fun refreshHomeFeed(query: String): Result<Unit> {
+    override fun discoveryFeed(query: String): Flow<PagingData<BookEntity>> {
         lastQuery = query
-        return refreshResult
+        return flowOf(feed)
     }
 }

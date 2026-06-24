@@ -1,7 +1,7 @@
 package com.example.yelobooks.di
 
 import com.example.yelobooks.BuildConfig
-import com.example.yelobooks.data.book.database.remote.BooksApi
+import com.example.yelobooks.data.book.database.remote.api.BooksApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

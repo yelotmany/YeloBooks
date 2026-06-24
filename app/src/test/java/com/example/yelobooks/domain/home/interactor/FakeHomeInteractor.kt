@@ -1,32 +1,35 @@
 package com.example.yelobooks.domain.home.interactor
 
+import androidx.paging.LoadStates
+import androidx.paging.LoadState.NotLoading
+import androidx.paging.PagingData
 import com.example.yelobooks.domain.home.book.BookModel
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 
 /**
- * Created by Youssef El Otmany on 19/06/2026.
+ * Created by Youssef El Otmany on 24/06/2026.
+ *
+ * Emits a single PagingData with explicit IDLE load states. Without sourceLoadStates, Paging's
+ * presenter skips dispatching load states (dispatchLoadStates = false), which means loadStateFlow
+ * stays null and asSnapshot's awaitNotLoading blocks forever on hot flows from cachedIn.
  */
 class FakeHomeInteractor(
-    initialFeed: List<BookModel> = emptyList(),
+    val books: List<BookModel>
 ) : HomeInteractor {
 
-    val feed = MutableStateFlow(initialFeed)
-
-    var refreshResult: Result<Unit> = Result.success(Unit)
-    var refreshCount = 0
-        private set
-
-    // When set, refresh() suspends here until completed — lets a test hold
-    // the network call in flight and assert the Loading state.
-    var gate: CompletableDeferred<Unit>? = null
-
-    override fun homeFeed(): Flow<List<BookModel>> = feed
-
-    override suspend fun refresh(): Result<Unit> {
-        refreshCount++
-        gate?.await()
-        return refreshResult
+    override fun discoveryFeed(): Flow<PagingData<BookModel>> = flow {
+        emit(
+            PagingData.from(
+                data = books,
+                // We want to force dispatchLoadStates = true so loadStateFlow is updated
+                // after collectFrom and awaitNotLoading can resolve.
+                sourceLoadStates = LoadStates(
+                    refresh = NotLoading(endOfPaginationReached = false),
+                    prepend = NotLoading(endOfPaginationReached = true),
+                    append = NotLoading(endOfPaginationReached = true),
+                )
+            )
+        )
     }
 }

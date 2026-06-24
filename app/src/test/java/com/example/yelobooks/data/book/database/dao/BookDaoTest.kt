@@ -1,5 +1,8 @@
 package com.example.yelobooks.data.book.database.dao
 
+import androidx.paging.PagingConfig
+import androidx.paging.PagingSource
+import androidx.paging.testing.TestPager
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -63,5 +66,27 @@ class BookDaoTest {
         )
         val titles = dao.observeBooks().first().map { it.title }
         assertEquals(listOf("Dune", "Foundation", "Hyperion"), titles)
+    }
+
+    @Test
+    fun clearAll_removesEveryRow() = runTest {
+        dao.upsetBookDatabaseEntity(listOf(book("id1", "Dune"), book("id2", "Foundation")))
+
+        dao.clearAll()
+
+        assertEquals(emptyList<String>(), dao.getIds())
+    }
+
+    @Test
+    fun pagingSource_ordersByInsertionOrder() = runTest {
+        // Insertion order, not title order — Paging reads the shelf via rowid, observeBooks via title.
+        dao.upsetBookDatabaseEntity(
+            listOf(book("id1", "Foundation"), book("id2", "Dune"), book("id3", "Hyperion")),
+        )
+
+        val pager = TestPager(PagingConfig(pageSize = 10), dao.pagingSource())
+        val result = pager.refresh() as PagingSource.LoadResult.Page
+
+        assertEquals(listOf("id1", "id2", "id3"), result.data.map { it.id })
     }
 }

@@ -1,5 +1,6 @@
 package com.example.yelobooks.data.book.repository
 
+import androidx.paging.PagingData
 import com.example.yelobooks.data.book.model.BookEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -8,6 +9,6 @@ import kotlinx.coroutines.flow.Flow
  */
 interface BookRepository {
 
-    fun observeHomeFeed(): Flow<List<BookEntity>>
-    suspend fun refreshHomeFeed(query: String): Result<Unit>
+    /** Offline-first, paged discovery shelf for [query]; backed by Room + a RemoteMediator. */
+    fun discoveryFeed(query: String): Flow<PagingData<BookEntity>>
 }

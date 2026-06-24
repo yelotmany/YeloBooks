@@ -17,7 +17,6 @@ import org.junit.runner.RunWith
 /**
  * Created by Youssef El Otmany on 16/06/2026.
  */
-
 @OptIn(ExperimentalMaterial3Api::class)
 @RunWith(AndroidJUnit4::class)
 class YeloSearchBarTest {
