@@ -1,5 +1,17 @@
 # YeloBooks
 
+## Setup
+
+The app fetches books from the Google Books API. Before building or running the project, create a
+`yelobooks.properties` file in the `app/` directory and add your API key:
+
+```
+BOOKS_API_KEY=your_api_key_here
+```
+
+You can obtain a key from the [Google Cloud Console](https://console.cloud.google.com/) by enabling
+the Books API for your project.
+
 ## Testing strategy
 
 There are three kinds of tests in this project:

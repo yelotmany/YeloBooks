@@ -9,8 +9,15 @@ plugins {
 }
 
 android {
-    val configFile = Properties()
-    file("local.properties").inputStream().use { configFile.load(it) }
+    val configFile = Properties().apply {
+        val file = file("yelobooks.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+
+    val isCi: Boolean = System.getenv("CI") == "true"
+
+    val booksApiKey: String = if (isCi) "" else configFile.getProperty("BOOKS_API_KEY")
+
     namespace = "com.example.yelobooks"
     compileSdk {
         version = release(36) {
@@ -35,10 +42,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BOOKS_API_KEY", "\"${configFile.getProperty("BOOKS_API_KEY")}\"")
+            buildConfigField("String", "BOOKS_API_KEY", "\"${booksApiKey}\"")
         }
         debug {
-            buildConfigField("String", "BOOKS_API_KEY", "\"${configFile.getProperty("BOOKS_API_KEY")}\"")
+            buildConfigField("String", "BOOKS_API_KEY", "\"${booksApiKey}\"")
         }
     }
     compileOptions {
