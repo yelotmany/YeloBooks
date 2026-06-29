@@ -8,7 +8,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.paging.PagingData
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.yelobooks.domain.home.book.BookModel
+import com.example.yelobooks.domain.book.model.BookModel
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.flow
@@ -31,7 +31,7 @@ class HomeScreenTest {
             // a flow that never emits keeps the paged REFRESH state at Loading
             val items = remember { flow<PagingData<BookModel>> { awaitCancellation() } }
                 .collectAsLazyPagingItems()
-            HomeScreen(books = items, onCardClick = {})
+            HomeScreen(books = items, onCardClick = { _, _ -> })
         }
 
         composeRule.onNodeWithTag(HomeScreenTestTags.PROGRESS_BAR).assertIsDisplayed()

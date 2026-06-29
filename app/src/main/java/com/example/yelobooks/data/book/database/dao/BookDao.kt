@@ -3,6 +3,7 @@ package com.example.yelobooks.data.book.database.dao
 import androidx.paging.PagingSource
 import androidx.room.Dao
 import androidx.room.Query
+import androidx.room.Update
 import androidx.room.Upsert
 import com.example.yelobooks.data.book.database.model.BookDatabaseEntity
 import kotlinx.coroutines.flow.Flow
@@ -25,4 +26,10 @@ interface BookDao {
 
     @Query(value = "DELETE FROM books")
     suspend fun clearAll()
+
+    @Query(value = "SELECT * FROM books WHERE id = :id")
+    fun getBook(id: String): Flow<BookDatabaseEntity>
+
+    @Update(entity = BookDatabaseEntity::class)
+    suspend fun updateBook(book: BookDatabaseEntity)
 }

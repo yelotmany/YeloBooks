@@ -1,5 +1,6 @@
 package com.example.yelobooks.data.book.database.remote
 
+import com.example.yelobooks.data.book.database.model.BookDatabaseEntity
 import com.example.yelobooks.data.book.database.model.VolumesResponseEntity
 
 /**
@@ -15,5 +16,9 @@ class FakeBookRemoteDataSource : BookRemoteDataSource {
     ): VolumesResponseEntity {
         error?.let { throw it }
         return response
+    }
+
+    override suspend fun getBook(id: String): BookDatabaseEntity {
+        TODO("Not yet implemented")
     }
 }

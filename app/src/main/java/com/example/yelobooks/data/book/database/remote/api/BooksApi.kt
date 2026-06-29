@@ -1,7 +1,9 @@
 package com.example.yelobooks.data.book.database.remote.api
 
+import com.example.yelobooks.data.book.database.model.VolumeDto
 import com.example.yelobooks.data.book.database.model.VolumesResponseDto
 import retrofit2.http.GET
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 /**
@@ -18,4 +20,10 @@ interface BooksApi {
         @Query("projection") projection: String = "lite",
         @Query("langRestrict") langRestrict: String? = null,
     ): VolumesResponseDto
+
+    @GET("volumes/{volumeId}")
+    suspend fun getVolume(
+        @Path("volumeId") bookId: String,
+        @Query("projection") projection: String = "full",
+    ): VolumeDto
 }

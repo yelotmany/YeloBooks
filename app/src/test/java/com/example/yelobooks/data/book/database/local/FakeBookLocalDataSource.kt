@@ -6,6 +6,7 @@ import com.example.yelobooks.data.book.database.model.BookDatabaseEntity
 import com.example.yelobooks.data.book.database.model.RemoteKeyDatabaseEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
@@ -47,4 +48,12 @@ class FakeBookLocalDataSource : BookLocalDataSource {
 
     override fun pagingSource(): PagingSource<Int, BookDatabaseEntity> =
         booksFlow.asPagingSourceFactory(CoroutineScope(UnconfinedTestDispatcher()))()
+
+    override suspend fun getBook(id: String): Flow<BookDatabaseEntity> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun saveFullBookData(book: BookDatabaseEntity) {
+        TODO("Not yet implemented")
+    }
 }

@@ -1,5 +1,9 @@
+@file:OptIn(ExperimentalSharedTransitionApi::class)
+
 package com.example.yelobooks.ui.navigation
 
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -18,6 +22,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.yelobooks.ui.book.view.BookDetailScreen
 import com.example.yelobooks.ui.browse.view.BrowseScreen
 import com.example.yelobooks.ui.home.view.HomeScreen
 import com.example.yelobooks.ui.library.view.LibraryScreen
@@ -45,7 +50,7 @@ fun YeloBooksUi(
                     selected = currentDestination?.hasRoute(it.route::class) == true,
                     onClick = {
                         navController.navigate(it.route) {
-                            popUpTo(navController.graph.findStartDestination().id){
+                            popUpTo(navController.graph.findStartDestination().id) {
                                 saveState = true
                             }
                             // Avoid duplication after double tab
@@ -61,11 +66,11 @@ fun YeloBooksUi(
                             Modifier.size(24.dp)
                         )
                     },
-                    label = {Text(stringResource(it.label))}
+                    label = { Text(stringResource(it.label)) }
                 )
             }
         }
-    ){
+    ) {
         AppNavHost(
             navController = navController,
             startDestination = MainNavDestination.Home
@@ -77,31 +82,48 @@ fun YeloBooksUi(
 fun AppNavHost(
     navController: NavHostController,
     startDestination: MainNavDestination
-){
+) {
+    SharedTransitionLayout {
+        val sharedTransitionScope = this
 
-    NavHost(
-        navController = navController,
-        startDestination = startDestination.route
-    ){
+        NavHost(
+            navController = navController,
+            startDestination = startDestination.route
+        ) {
 
-        composable<HomeRoute>{
-            HomeScreen(onCardClick = {})
-        }
+            composable<HomeRoute> {
+                HomeScreen(
+                    sharedTransitionScope = sharedTransitionScope,
+                    animatedVisibilityScope = this,
+                    onCardClick = { bookId, thumbnailUrl ->
+                        navController.navigate(BookDetailRoute(bookId, thumbnailUrl))
+                    }
+                )
+            }
 
-        composable<SearchRoute>{
-            SearchScreen()
-        }
+            composable<SearchRoute> {
+                SearchScreen()
+            }
 
-        composable<BrowseRoute>{
-            BrowseScreen()
-        }
+            composable<BrowseRoute> {
+                BrowseScreen()
+            }
 
-        composable<LibraryRoute>{
-            LibraryScreen()
-        }
+            composable<LibraryRoute> {
+                LibraryScreen()
+            }
 
-        composable<ProfileRoute>{
-            ProfileScreen()
+            composable<ProfileRoute> {
+                ProfileScreen()
+            }
+
+            composable<BookDetailRoute> {
+                BookDetailScreen(
+                    sharedTransitionScope = sharedTransitionScope,
+                    animatedVisibilityScope = this,
+                    onBackClicked = { navController.navigateUp() }
+                )
+            }
         }
     }
 }

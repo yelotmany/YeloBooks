@@ -1,5 +1,10 @@
+@file:OptIn(ExperimentalSharedTransitionApi::class)
+
 package com.example.yelobooks.ui.home.view
 
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,7 +36,7 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
 import com.example.yelobooks.R
-import com.example.yelobooks.domain.home.book.BookModel
+import com.example.yelobooks.domain.book.model.BookModel
 import com.example.yelobooks.ui.home.preview.HomeScreenPreviewDataProvider
 import com.example.yelobooks.ui.home.uistate.HomeUiState
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
@@ -48,10 +53,17 @@ import java.io.IOException
 @Composable
 fun HomeScreen(
     viewModel: HomeScreenViewModel = hiltViewModel(),
-    onCardClick: (bookId: String) -> Unit
+    onCardClick: (bookId: String, thumbnailUrl: String?) -> Unit,
+    sharedTransitionScope: SharedTransitionScope? = null,
+    animatedVisibilityScope: AnimatedVisibilityScope? = null,
 ) {
     val books = viewModel.books.collectAsLazyPagingItems()
-    HomeScreen(books = books, onCardClick = onCardClick)
+    HomeScreen(
+        books = books,
+        onCardClick = onCardClick,
+        sharedTransitionScope = sharedTransitionScope,
+        animatedVisibilityScope = animatedVisibilityScope
+    )
 }
 
 @Composable
@@ -63,9 +75,10 @@ internal fun formatErrorText(error: Throwable): String {
 @Composable
 internal fun HomeScreen(
     books: LazyPagingItems<BookModel>,
-    onCardClick: (bookId: String) -> Unit,
+    onCardClick: (bookId: String, thumbnailUrl: String?) -> Unit,
+    sharedTransitionScope: SharedTransitionScope? = null,
+    animatedVisibilityScope: AnimatedVisibilityScope? = null,
 ) {
-    // Screen chrome is driven by the paged REFRESH state; the list itself comes from `books`.
     val uiState = HomeUiState.from(books.loadState, books.itemCount)
 
     Box(
@@ -95,7 +108,9 @@ internal fun HomeScreen(
                 HomeScreenContent(
                     modifier = Modifier.testTag(HomeScreenTestTags.SCREEN_CONTENT),
                     books = books,
-                    onCardClick = onCardClick
+                    onCardClick = onCardClick,
+                    sharedTransitionScope = sharedTransitionScope,
+                    animatedVisibilityScope = animatedVisibilityScope
                 )
         }
     }
@@ -106,7 +121,9 @@ internal fun HomeScreen(
 internal fun HomeScreenContent(
     modifier: Modifier = Modifier,
     books: LazyPagingItems<BookModel>,
-    onCardClick: (bookId: String) -> Unit
+    onCardClick: (bookId: String, thumbnailUrl: String?) -> Unit,
+    sharedTransitionScope: SharedTransitionScope? = null,
+    animatedVisibilityScope: AnimatedVisibilityScope? = null,
 ) {
 
     Scaffold(
@@ -139,10 +156,16 @@ internal fun HomeScreenContent(
                     key = books.itemKey { it.id },
                     contentType = books.itemContentType { "book" },
                 ) { index ->
-                    books[index]?.let { HomeScreenCard(it, onCardClick) }
+                    books[index]?.let {
+                        HomeScreenCard(
+                            book = it,
+                            onClick = onCardClick,
+                            sharedTransitionScope = sharedTransitionScope,
+                            animatedVisibilityScope = animatedVisibilityScope
+                        )
+                    }
                 }
 
-                // bottom-of-list footer: spinner while a page loads, retry on append failure
                 when (val append = books.loadState.append) {
                     is LoadState.Loading -> item(span = { GridItemSpan(maxLineSpan) }) {
                         Box(
@@ -182,5 +205,5 @@ fun HomeScreenSuccessPreview(
     books: List<BookModel>
 ) {
     val items = flowOf(PagingData.from(books)).collectAsLazyPagingItems()
-    HomeScreen(books = items, onCardClick = {})
+    HomeScreen(books = items, onCardClick = { _, _ -> })
 }

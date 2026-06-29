@@ -7,9 +7,44 @@
     <string name="profile">Profile</string>
     <!--Home Screen-->
     <string name="home_scree_search_place_holder_text">Search your next read…</string>
-    <string name="ct_back">Back</string>
-    <string name="ct_search">Search</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_search">Search</string>
     <string name="home_screen_empty_list">There is no books to show up!</string>
     <string name="network_error">We have troubles connecting with the server, make sure your internet is available and try again!</string>
     <string name="generic_error_message">Ups! Something went wrong!</string>
+    <string name="not_implemented_yet">Non implemented functionality yet</string>
+    <string name="cd_book_image">Book image</string>
+    <!--Book Detail Screen-->
+    <string name="book_details">Book Details</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_bookmark">Save to library</string>
+    <string name="tab_about">About Book</string>
+    <string name="tab_details">Details</string>
+    <string name="about_book_section">About this book</string>
+    <string name="no_description">No description is available for this book.</string>
+    <string name="categories_section">CATEGORIES</string>
+    <string name="meta_author">Author</string>
+    <string name="meta_publisher">Publisher</string>
+    <string name="meta_published">Published</string>
+    <string name="meta_pages">Pages</string>
+    <string name="meta_language">Language</string>
+    <string name="meta_isbn">ISBN</string>
+    <string name="meta_availability">Availability</string>
+    <string name="for_sale">For sale</string>
+    <string name="not_for_sale">Not for sale</string>
+    <string name="save_to_library">Save to library</string>
+    <string name="buy_book">Buy</string>
+    <!--Languages-->
+    <string name="language_en">English</string>
+    <string name="language_es">Spanish</string>
+    <string name="language_fr">French</string>
+    <string name="language_de">German</string>
+    <string name="language_it">Italian</string>
+    <string name="language_pt">Portuguese</string>
+    <string name="language_zh">Chinese</string>
+    <string name="language_ja">Japanese</string>
+    <string name="language_ko">Korean</string>
+    <string name="language_ar">Arabic</string>
+    <string name="book_detail_screen_error_message">Some unexpected error has been occurred!</string>
+    <string name="book_detail_screen_error_title">Ups!!</string>
 </resources>

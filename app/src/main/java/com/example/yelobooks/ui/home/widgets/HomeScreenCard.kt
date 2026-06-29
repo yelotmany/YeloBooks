@@ -1,6 +1,11 @@
+@file:OptIn(ExperimentalSharedTransitionApi::class)
+
 package com.example.yelobooks.ui.home.widgets
 
 import android.util.Log
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -20,7 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.example.yelobooks.domain.home.book.BookModel
+import com.example.yelobooks.domain.book.model.BookModel
 import com.example.yelobooks.ui.home.preview.HomeScreenPreviewDataProvider
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 
@@ -29,15 +34,30 @@ import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
  */
 
 @Composable
-fun HomeScreenCard(book: BookModel, onClick: (bookId: String) -> Unit) {
-
+fun HomeScreenCard(
+    book: BookModel,
+    onClick: (bookId: String, thumbnailUrl: String?) -> Unit,
+    sharedTransitionScope: SharedTransitionScope? = null,
+    animatedVisibilityScope: AnimatedVisibilityScope? = null,
+) {
     Log.d("Hola", book.thumbnailUrl)
     val secureUrl = book.thumbnailUrl.replace("http://", "https://")
-    Card(modifier = Modifier.testTag(HomeScreenTestTags.CARD), onClick = { onClick(book.id) }) {
+    Card(modifier = Modifier.testTag(HomeScreenTestTags.CARD), onClick = { onClick(book.id, secureUrl) }) {
         Column {
+            val sharedModifier: Modifier =
+                if (sharedTransitionScope != null && animatedVisibilityScope != null) {
+                    with(sharedTransitionScope) {
+                        Modifier.sharedElement(
+                            sharedContentState = rememberSharedContentState(key = "book_cover_${book.id}"),
+                            animatedVisibilityScope = animatedVisibilityScope
+                        )
+                    }
+                } else Modifier
+
             AsyncImage(
                 modifier = Modifier
                     .testTag(HomeScreenTestTags.CARD_IMAGE)
+                    .then(sharedModifier)
                     .fillMaxWidth()
                     .aspectRatio(3f / 4f)
                     .clip(RoundedCornerShape(8.dp))
@@ -78,6 +98,5 @@ fun HomeScreenPreview(
     @PreviewParameter(provider = HomeScreenPreviewDataProvider::class)
     books: List<BookModel>
 ) {
-
-    HomeScreenCard(book = books.first(), onClick = {})
+    HomeScreenCard(book = books.first(), onClick = { _, _ -> })
 }

@@ -1,6 +1,6 @@
 package com.example.yelobooks.di
 
-import com.example.yelobooks.domain.home.interactor.HomeInteractor
+import com.example.yelobooks.domain.book.interactor.BookInteractor
 import com.example.yelobooks.ui.home.viewmodel.HomeScreenViewModel
 import dagger.Module
 import dagger.Provides
@@ -16,7 +16,7 @@ import dagger.hilt.components.SingletonComponent
 object UIModule {
 
     @Provides
-    fun providesHomeViewModel(interactor: HomeInteractor): HomeScreenViewModel{
-        return HomeScreenViewModel(homeInteractor = interactor)
+    fun providesHomeViewModel(interactor: BookInteractor): HomeScreenViewModel{
+        return HomeScreenViewModel(bookInteractor = interactor)
     }
 }

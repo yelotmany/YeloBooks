@@ -57,14 +57,14 @@ fun YeloSearchBar(
                         Icon(
                             modifier = Modifier.testTag(HomeScreenTestTags.SEARCH_BAR_BACK_BUTTON),
                             imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                            contentDescription = stringResource(R.string.ct_back),
+                            contentDescription = stringResource(R.string.cd_back),
                         )
                     }
                 } else {
                     Icon(
                         modifier = Modifier.testTag(HomeScreenTestTags.SEARCH_BAR_SEARCH_ICON),
                         imageVector = Icons.Outlined.Search,
-                        contentDescription = stringResource(R.string.ct_search)
+                        contentDescription = stringResource(R.string.cd_search)
                     )
                 }
             },

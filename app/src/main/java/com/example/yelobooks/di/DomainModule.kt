@@ -1,7 +1,7 @@
 package com.example.yelobooks.di
 
-import com.example.yelobooks.domain.home.interactor.HomeInteractor
-import com.example.yelobooks.domain.home.interactor.HomeInteractorImpl
+import com.example.yelobooks.domain.book.interactor.BookInteractor
+import com.example.yelobooks.domain.book.interactor.BookInteractorImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -12,5 +12,5 @@ import dagger.hilt.components.SingletonComponent
 abstract class DomainModule {
 
     @Binds
-    abstract fun bindHomeInteractor(impl: HomeInteractorImpl): HomeInteractor
+    abstract fun bindHomeInteractor(impl: BookInteractorImpl): BookInteractor
 }

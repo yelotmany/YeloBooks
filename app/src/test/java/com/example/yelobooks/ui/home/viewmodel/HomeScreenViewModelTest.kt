@@ -1,11 +1,10 @@
 package com.example.yelobooks.ui.home.viewmodel
 
 import androidx.paging.testing.asSnapshot
-import com.example.yelobooks.domain.home.book.BookModel
-import com.example.yelobooks.domain.home.interactor.FakeHomeInteractor
+import com.example.yelobooks.domain.book.model.BookModel
+import com.example.yelobooks.domain.book.interactor.FakeBookInteractor
 import com.example.yelobooks.testutils.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
@@ -39,7 +38,7 @@ class HomeScreenViewModelTest {
 
         //We need a scope to use in cachedIn method
         val viewModel = HomeScreenViewModel(
-            homeInteractor = FakeHomeInteractor(books = books),
+            bookInteractor = FakeBookInteractor(books = books),
             coroutineScope = backgroundScope
         )
 

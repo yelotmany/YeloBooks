@@ -1,5 +1,6 @@
 package com.example.yelobooks.data.book.database.remote
 
+import com.example.yelobooks.data.book.database.model.BookDatabaseEntity
 import com.example.yelobooks.data.book.database.model.VolumesResponseEntity
 
 /**
@@ -16,4 +17,9 @@ interface BookRemoteDataSource{
         projection: String = "lite",
         langRestrict: String? = null,
     ): VolumesResponseEntity
+
+    suspend fun getBook(
+        id: String
+    ): BookDatabaseEntity
+
 }

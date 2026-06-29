@@ -2,7 +2,7 @@ package com.example.yelobooks.ui.home.preview
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.example.yelobooks.data.book.database.model.AccessStatus
-import com.example.yelobooks.domain.home.book.BookModel
+import com.example.yelobooks.domain.book.model.BookModel
 
 /**
  * Created by Youssef El Otmany on 15/06/2026.

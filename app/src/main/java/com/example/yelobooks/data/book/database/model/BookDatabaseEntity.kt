@@ -27,4 +27,5 @@ data class BookDatabaseEntity(
     val viewability: String? = null,       // drives Preview/Read button
     val accessViewStatus: String? = null,
     val isForSale: Boolean,
+    val isDetailLoaded: Boolean = false
 )

@@ -1,5 +1,6 @@
 package com.example.yelobooks.data.book.database.remote
 
+import com.example.yelobooks.data.book.database.model.VolumeDto
 import com.example.yelobooks.data.book.database.model.VolumesResponseDto
 import com.example.yelobooks.data.book.database.remote.api.BooksApi
 
@@ -16,5 +17,12 @@ class FakeBooksApi : BooksApi {
     ): VolumesResponseDto {
         error?.let { throw it }
         return response
+    }
+
+    override suspend fun getVolume(
+        bookId: String,
+        projection: String
+    ): VolumeDto {
+        TODO("Not yet implemented")
     }
 }

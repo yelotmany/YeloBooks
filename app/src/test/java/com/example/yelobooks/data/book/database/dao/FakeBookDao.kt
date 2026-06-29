@@ -24,6 +24,14 @@ class FakeBookDao : BookDao {
         rows.value = emptyList()
     }
 
+    override fun getBook(id: String): Flow<BookDatabaseEntity> {
+        TODO("Not yet implemented")
+    }
+
+    override suspend fun updateBook(book: BookDatabaseEntity) {
+        TODO("Not yet implemented")
+    }
+
     override suspend fun upsetBookDatabaseEntity(books: List<BookDatabaseEntity>) {
         val merged = rows.value.associateBy { it.id }.toMutableMap()
         books.forEach { merged[it.id] = it }   // update existing or append new, preserving order

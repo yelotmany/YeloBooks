@@ -10,7 +10,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.yelobooks.data.book.database.model.AccessStatus
-import com.example.yelobooks.domain.home.book.BookModel
+import com.example.yelobooks.domain.book.model.BookModel
 import com.example.yelobooks.ui.home.utils.HomeScreenTestTags
 import com.example.yelobooks.ui.home.widgets.HomeScreenCard
 import org.junit.Rule
@@ -44,7 +44,7 @@ class HomeScreenCardTest {
             Box(Modifier.width(140.dp)) {
                 HomeScreenCard(
                     book = bookModel,
-                    onClick = {})
+                    onClick = { _, _ -> })
             }
         }
 
@@ -64,7 +64,7 @@ class HomeScreenCardTest {
             Box(Modifier.width(280.dp)) {
                 HomeScreenCard(
                     book = bookModel,
-                    onClick = {})
+                    onClick = { _, _ -> })
             }
         }
 
@@ -85,7 +85,7 @@ class HomeScreenCardTest {
         composeRule.setContent {
             HomeScreenCard(
                 book = bookModel,
-                onClick = { onClick() })
+                onClick = { _, _ -> onClick() })
         }
 
         composeRule.onNodeWithTag(HomeScreenTestTags.CARD).performClick()

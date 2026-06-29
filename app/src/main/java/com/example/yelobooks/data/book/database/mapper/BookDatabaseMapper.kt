@@ -3,6 +3,7 @@ package com.example.yelobooks.data.book.database.mapper
 import com.example.yelobooks.data.book.database.model.VolumeDto
 import com.example.yelobooks.data.book.database.model.BookDatabaseEntity
 import com.example.yelobooks.data.book.database.utils.HtmlStripper
+import com.example.yelobooks.data.book.model.FullBookEntity
 import javax.inject.Inject
 
 class BookDatabaseMapper @Inject constructor(

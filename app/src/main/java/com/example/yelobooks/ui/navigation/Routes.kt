@@ -17,3 +17,6 @@ data object LibraryRoute
 
 @Serializable
 data object ProfileRoute
+
+@Serializable
+data class BookDetailRoute(val bookId: String, val thumbnailUrl: String? = null)

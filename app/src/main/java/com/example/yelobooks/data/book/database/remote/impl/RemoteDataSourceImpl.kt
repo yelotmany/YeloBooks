@@ -1,6 +1,7 @@
 package com.example.yelobooks.data.book.database.remote.impl
 
 import com.example.yelobooks.data.book.database.mapper.BookDatabaseMapper
+import com.example.yelobooks.data.book.database.model.BookDatabaseEntity
 import com.example.yelobooks.data.book.database.model.VolumesResponseEntity
 import com.example.yelobooks.data.book.database.remote.api.BooksApi
 import com.example.yelobooks.data.book.database.remote.BookRemoteDataSource
@@ -36,5 +37,10 @@ class RemoteDataSourceImpl @Inject constructor(
 
         val books = result.items.orEmpty().map(mapper::fromVolumeDto)
         return VolumesResponseEntity(totalItems = result.totalItems, books = books)
+    }
+
+    override suspend fun getBook(id: String): BookDatabaseEntity {
+        val volumeDto = api.getVolume(bookId = id)
+        return mapper.fromVolumeDto(volumeDto)
     }
 }

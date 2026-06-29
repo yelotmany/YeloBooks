@@ -2,6 +2,7 @@ package com.example.yelobooks.data.book.repository
 
 import androidx.paging.PagingData
 import com.example.yelobooks.data.book.model.BookEntity
+import com.example.yelobooks.data.book.model.FullBookEntity
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
@@ -17,5 +18,9 @@ class FakeBookRepository : BookRepository {
     override fun discoveryFeed(query: String): Flow<PagingData<BookEntity>> {
         lastQuery = query
         return flowOf(feed)
+    }
+
+    override fun getBook(id: String): Flow<FullBookEntity> {
+        TODO("Not yet implemented")
     }
 }
